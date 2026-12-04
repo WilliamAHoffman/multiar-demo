@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://c5bmqnkt6mys4"]
+
+[ext_resource type="Script" uid="uid://d2imkse8vnd2c" path="res://demo/scripts/desktop/desktop_main.gd" id="1_512hb"]
+[ext_resource type="Script" uid="uid://dtssk545vfwb6" path="res://demo/scripts/shared/game_controller.gd" id="2_game"]
+[ext_resource type="PackedScene" uid="uid://bykt0fsak5763" path="res://demo/objects/grapple_cube.tscn" id="3_xft8i"]
+
+[node name="ARSimulator" type="Node3D" unique_id=713780258]
+script = ExtResource("1_512hb")
+
+[node name="GameController" type="Node" parent="." unique_id=598494732]
+script = ExtResource("2_game")
+object_to_place = ExtResource("3_xft8i")

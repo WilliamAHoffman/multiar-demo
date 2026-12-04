@@ -23,7 +23,12 @@ func clicked_at(screen_position: Vector2) -> ARHit:
 	if object_to_place == null:
 		placements.place_cube(hit.get_pose(0.05))
 		return hit
-
+		
+	if(hit.collider.has_method("touch")):
+		if(!hit.collider.touched):
+			hit.collider.touch()
+			return hit
+	
 	var placed_object := object_to_place.instantiate() as Node3D
 	if placed_object == null:
 		push_error("GameController.object_to_place must have a Node3D root.")

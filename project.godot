@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="PocketAR Foundation Sample"
+config/name="MultiAR Demo"
 run/main_scene="res://demo/scenes/bootstrap.tscn"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"

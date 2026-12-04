@@ -16,7 +16,7 @@ ungrabbed_mat = ExtResource("2_pxgh6")
 grabbed_mat = ExtResource("1_vkphs")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=285412854]
-material_override = ExtResource("1_vkphs")
+material_override = ExtResource("2_pxgh6")
 mesh = SubResource("BoxMesh_g4v7s")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1481518355]

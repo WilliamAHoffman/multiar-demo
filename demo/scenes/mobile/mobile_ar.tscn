@@ -20,6 +20,7 @@ script = ExtResource("1_s18pi")
 [node name="GameController" type="Node" parent="." unique_id=895385274]
 script = ExtResource("2_game")
 object_to_place = ExtResource("3_ma5ta")
+object_normal_offset = 0.1
 
 [node name="Panel" type="PanelContainer" parent="." unique_id=954458784]
 layout_mode = 1

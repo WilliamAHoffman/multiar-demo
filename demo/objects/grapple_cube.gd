@@ -3,6 +3,8 @@ extends RigidBody3D
 @export var drag_strength := 120.0
 @export var drag_damping := 22.0
 @export var max_throw_speed := 8.0
+@export var ungrabbed_mat := Material
+@export var grabbed_mat := Material
 
 var _dragging := false
 var _touch_index := -1

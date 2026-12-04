@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bjms0rouabhf0" path="res://demo/objects/grapple_cube.gd" id="1_uovct"]
 [ext_resource type="Material" uid="uid://1rapoawqwpgp" path="res://demo/materials/grapple_green.tres" id="1_vkphs"]
+[ext_resource type="Material" uid="uid://bmgw86f71kbxb" path="res://demo/materials/grabbed_red.tres" id="2_pxgh6"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
 size = Vector3(0.1, 0.1, 0.1)
@@ -11,6 +12,8 @@ size = Vector3(0.1, 0.1, 0.1)
 
 [node name="GrappleCube" type="RigidBody3D" unique_id=613174232]
 script = ExtResource("1_uovct")
+ungrabbed_mat = ExtResource("2_pxgh6")
+grabbed_mat = ExtResource("1_vkphs")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=285412854]
 material_override = ExtResource("1_vkphs")

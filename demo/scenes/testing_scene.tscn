@@ -32,10 +32,3 @@ mesh = SubResource("BoxMesh_yf5fn")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D/StaticBody3D" unique_id=451730240]
 shape = SubResource("BoxShape3D_d0u6y")
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2136103496]
-transform = Transform3D(-0.19987307, 0.74540806, 0.63593835, 6.2748673e-09, -0.64903444, 0.76075894, 0.9798218, 0.15205532, 0.12972456, 19.104153, 29.543941, -2.7854626)
-light_energy = 0.429
-light_indirect_energy = 0.429
-light_volumetric_fog_energy = 0.556
-shadow_enabled = true

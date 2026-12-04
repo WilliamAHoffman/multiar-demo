@@ -15,11 +15,11 @@ func configure(ar_backend: ARBackend, placement_manager: PlacementManager) -> vo
 func clicked_at(screen_position: Vector2) -> ARHit:
 	if backend == null or placements == null:
 		return null
-
+	
 	var hit := backend.raycast_from_screen(screen_position)
 	if hit == null:
 		return null
-
+	
 	if object_to_place == null:
 		placements.place_cube(hit.get_pose(0.05))
 		return hit

@@ -1,8 +1,22 @@
 [gd_scene format=3 uid="uid://bykt0fsak5763"]
 
+[ext_resource type="Script" uid="uid://bjms0rouabhf0" path="res://demo/objects/grapple_cube.gd" id="1_uovct"]
+[ext_resource type="Material" uid="uid://1rapoawqwpgp" path="res://demo/materials/grapple_green.tres" id="1_vkphs"]
+
 [sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
 
-[node name="GrappleCube" type="Node3D" unique_id=1847371005]
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[node name="GrappleCube" type="RigidBody3D" unique_id=613174232]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_uovct")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=285412854]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+material_override = ExtResource("1_vkphs")
 mesh = SubResource("BoxMesh_g4v7s")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1481518355]
+shape = SubResource("BoxShape3D_g4v7s")

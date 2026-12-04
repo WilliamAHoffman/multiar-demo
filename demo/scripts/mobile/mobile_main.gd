@@ -45,7 +45,7 @@ func _start() -> void:
 		_update_status()
 
 func _on_screen_pressed(point: Vector2, _ray: Dictionary) -> void:
-	game_controller.place_at_screen_position(point)
+	game_controller.clicked_at(point)
 
 func _on_planes_toggled(enabled: bool) -> void:
 	if backend != null:

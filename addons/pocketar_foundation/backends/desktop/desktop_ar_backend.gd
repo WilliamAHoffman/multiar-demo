@@ -11,6 +11,7 @@ const POINT_MERGE_DISTANCE := 0.12
 const SCAN_INTERVAL := 0.18
 const PAUSE_AFTER_SECONDS := 2.5
 const REMOVE_AFTER_SECONDS := 12.0
+const SURFACE_COLLISION_MASK := 1 << 0
 
 var camera: Camera3D
 var player: CharacterBody3D
@@ -61,6 +62,7 @@ func scan_camera_view() -> void:
 			var origin := camera.project_ray_origin(point)
 			var direction := camera.project_ray_normal(point)
 			var query := PhysicsRayQueryParameters3D.create(origin, origin + direction * RAY_LENGTH)
+			query.collision_mask = SURFACE_COLLISION_MASK
 			if player != null and is_instance_valid(player):
 				query.exclude = [player.get_rid()]
 			var hit := space_state.intersect_ray(query)
@@ -190,6 +192,7 @@ func raycast_from_screen(screen_position: Vector2) -> ARHit:
 	var origin := camera.project_ray_origin(screen_position)
 	var direction := camera.project_ray_normal(screen_position)
 	var query := PhysicsRayQueryParameters3D.create(origin, origin + direction * RAY_LENGTH)
+	query.collision_mask = SURFACE_COLLISION_MASK
 	if player != null and is_instance_valid(player):
 		query.exclude = [player.get_rid()]
 	var hit := get_world_3d().direct_space_state.intersect_ray(query)

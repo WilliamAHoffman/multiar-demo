@@ -5,6 +5,7 @@ class_name MobileARBackend
 ## ARCore/ARKit session; this class translates its public facade into our contract.
 var ar_view: ARView
 var plane_visualizer: ARPlaneVisualizer
+var plane_collider_manager: ARPlaneColliderManager
 var host: Control
 var placement_manager: PlacementManager
 var visualization_enabled := true
@@ -44,6 +45,10 @@ func start_session() -> void:
 	plane_visualizer.ar_view = ar_view
 	ar_view.scene_root.add_child(plane_visualizer)
 	plane_visualizer.visible = visualization_enabled
+	plane_collider_manager = ARPlaneColliderManager.new()
+	plane_collider_manager.name = "PlaneColliderManager"
+	ar_view.scene_root.add_child(plane_collider_manager)
+	plane_collider_manager.configure(self)
 	_sync_planes()
 
 func stop_session() -> void:
@@ -88,6 +93,8 @@ func _on_session_state_changed(state: int) -> void:
 	_sync_planes()
 
 func _on_session_generation_changed(_generation: int) -> void:
+	for plane_id in _known_planes.keys():
+		plane_removed.emit(str(plane_id))
 	_known_planes.clear()
 	if placement_manager != null:
 		placement_manager.clear()

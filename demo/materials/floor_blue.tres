@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://vhb0yogac4yk"]
+
+[ext_resource type="Shader" uid="uid://b5fskb3iq8ojy" path="res://demo/materials/floor_blue.gdshader" id="1_10acj"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_10acj")

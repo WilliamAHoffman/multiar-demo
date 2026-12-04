@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://dpgxwh7mw0b86"]
+
+[ext_resource type="PackedScene" uid="uid://c5bmqnkt6mys4" path="res://demo/scenes/desktop/desktop_simulator.tscn" id="1_rocdt"]
+[ext_resource type="Material" uid="uid://vhb0yogac4yk" path="res://demo/materials/floor_blue.tres" id="2_8bwyy"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_yf5fn"]
+size = Vector3(10, 1, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d0u6y"]
+size = Vector3(10, 1, 10)
+
+[node name="TestingScene" type="Node3D" unique_id=421644061]
+
+[node name="ARSimulator" parent="." unique_id=713780258 instance=ExtResource("1_rocdt")]
+build_room = false
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=100990476]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=202496904]
+material_override = ExtResource("2_8bwyy")
+mesh = SubResource("BoxMesh_yf5fn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=488218926]
+shape = SubResource("BoxShape3D_d0u6y")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="StaticBody3D" unique_id=1327043229]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 4.5317707, 5.3483806, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D/StaticBody3D" unique_id=646456705]
+material_override = ExtResource("2_8bwyy")
+mesh = SubResource("BoxMesh_yf5fn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D/StaticBody3D" unique_id=451730240]
+shape = SubResource("BoxShape3D_d0u6y")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2136103496]
+transform = Transform3D(-0.19987307, 0.74540806, 0.63593835, 6.2748673e-09, -0.64903444, 0.76075894, 0.9798218, 0.15205532, 0.12972456, 19.104153, 29.543941, -2.7854626)
+light_energy = 0.429
+light_indirect_energy = 0.429
+light_volumetric_fog_energy = 0.556
+shadow_enabled = true

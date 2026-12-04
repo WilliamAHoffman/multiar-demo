@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://1rapoawqwpgp"]
+
+[ext_resource type="Shader" uid="uid://cbp3aqh7cdewr" path="res://demo/materials/grapple_green.gdshader" id="1_72suu"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_72suu")

@@ -6,7 +6,9 @@
 
 [node name="ARSimulator" type="Node3D" unique_id=713780258]
 script = ExtResource("1_512hb")
+build_room = true
 
 [node name="GameController" type="Node" parent="." unique_id=598494732]
 script = ExtResource("2_game")
 object_to_place = ExtResource("3_xft8i")
+object_normal_offset = 0.1

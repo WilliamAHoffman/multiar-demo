@@ -3,6 +3,7 @@ class_name DemoGameController
 ## Shared gameplay actions used by both the mobile AR and desktop simulator demos.
 
 @export var object_to_place: PackedScene
+@export var object_normal_offset: float
 
 var backend: ARBackend
 var placements: PlacementManager
@@ -11,7 +12,7 @@ func configure(ar_backend: ARBackend, placement_manager: PlacementManager) -> vo
 	backend = ar_backend
 	placements = placement_manager
 
-func place_at_screen_position(screen_position: Vector2) -> ARHit:
+func clicked_at(screen_position: Vector2) -> ARHit:
 	if backend == null or placements == null:
 		return null
 
@@ -30,4 +31,5 @@ func place_at_screen_position(screen_position: Vector2) -> ARHit:
 
 	placements.add_child(placed_object)
 	placed_object.global_transform = hit.get_pose(0.05)
+	placed_object.position += hit.normal * object_normal_offset
 	return hit

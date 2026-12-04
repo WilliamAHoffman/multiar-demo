@@ -3,6 +3,7 @@ extends Node3D
 ## WASD: move, mouse: look, left click: place on a detected plane,
 ## P: toggle plane visualization, R: clear placed objects, Esc: release mouse.
 
+@export var build_room : bool
 const ROOM_SIZE := Vector2(12.0, 10.0)
 const WALL_HEIGHT := 3.2
 const MOVE_SPEED := 4.0
@@ -25,7 +26,8 @@ var mouse_captured := false
 @onready var game_controller: DemoGameController = $GameController
 
 func _ready() -> void:
-	_build_room()
+	if build_room:
+		_build_room()
 	_build_camera()
 	_build_detection_root()
 	_build_ui()
@@ -178,14 +180,11 @@ func _physics_process(delta: float) -> void:
 	player.velocity.z = direction.z * MOVE_SPEED
 	player.velocity.y = 0.0
 	player.move_and_slide()
-	player.position.x = clamp(player.position.x, -5.65, 5.65)
-	player.position.z = clamp(player.position.z, -4.65, 4.65)
-	player.position.y = 1.65
 
 
 func _place_object_at_screen_center() -> void:
 	var center := get_viewport().get_visible_rect().size * 0.5
-	var hit: ARHit = game_controller.place_at_screen_position(center)
+	var hit: ARHit = game_controller.clicked_at(center)
 	if hit == null:
 		hud.text = "No surface hit. Aim at a room surface."
 		return

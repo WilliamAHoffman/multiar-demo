@@ -27,7 +27,7 @@ func clicked_at(screen_position: Vector2) -> ARHit:
 	if hit.collider != null and hit.collider.has_method("touch"):
 		if not hit.collider.touched:
 			hit.collider.touch()
-		return hit
+			return hit
 	
 	var placed_object := object_to_place.instantiate() as Node3D
 	if placed_object == null:

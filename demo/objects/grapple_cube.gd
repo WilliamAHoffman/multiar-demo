@@ -11,5 +11,5 @@ extends RigidBody3D
 var touched = false
 
 func touch() -> void:
-	mesh.material_overlay = grabbed_mat
+	mesh.material_override = grabbed_mat
 	touched = true

@@ -71,6 +71,23 @@ func get_detected_planes() -> Array[PlaneData]:
 func raycast_from_screen(screen_position: Vector2) -> ARHit:
 	if ar_view == null:
 		return null
+	var ray := ar_view.screen_to_ray(screen_position)
+	if not ray.is_empty():
+		var ray_origin: Vector3 = ray["origin"]
+		var ray_direction: Vector3 = ray["direction"]
+		var query := PhysicsRayQueryParameters3D.create(
+			ray_origin,
+			ray_origin + ray_direction * ar_view.camera.far
+		)
+		var physics_hit := ar_view.world_3d.direct_space_state.intersect_ray(query)
+		if not physics_hit.is_empty():
+			var collider := physics_hit["collider"] as Node
+			if collider != null and collider.has_method("touch"):
+				var object_hit := ARHit.new()
+				object_hit.position = physics_hit["position"]
+				object_hit.normal = physics_hit["normal"].normalized()
+				object_hit.collider = collider
+				return object_hit
 	var hits: Array[ARRaycastHit] = ar_view.raycast(screen_position)
 	if hits.is_empty():
 		return null

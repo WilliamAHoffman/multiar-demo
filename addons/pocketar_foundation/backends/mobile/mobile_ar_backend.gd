@@ -68,7 +68,16 @@ func get_detected_planes() -> Array[PlaneData]:
 		result.append(value)
 	return result
 
-func raycast_from_screen(screen_position: Vector2, exclude: Array[RID] = []) -> ARHit:
+func ray_from_screen(screen_position: Vector2) -> Dictionary:
+	if ar_view == null or ar_view.camera == null:
+		return {}
+	var ray := ar_view.screen_to_ray(screen_position)
+	if ray.is_empty():
+		return {}
+	ray["basis"] = ar_view.camera.global_basis
+	return ray
+
+func raycast_from_screen(screen_position: Vector2) -> ARHit:
 	if ar_view == null:
 		return null
 	var ray := ar_view.screen_to_ray(screen_position)
@@ -79,7 +88,6 @@ func raycast_from_screen(screen_position: Vector2, exclude: Array[RID] = []) -> 
 			ray_origin,
 			ray_origin + ray_direction * ar_view.camera.far
 		)
-		query.exclude = exclude
 		var physics_hit := ar_view.world_3d.direct_space_state.intersect_ray(query)
 		if not physics_hit.is_empty():
 			var collider := physics_hit["collider"] as Node

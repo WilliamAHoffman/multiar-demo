@@ -9,6 +9,8 @@ var backend: ARBackend
 var placements: PlacementManager
 
 var held_object: RigidBody3D
+var held_object_depth := 0.0
+var held_object_offset := Vector3.ZERO
 var pointer_is_down := false
 var pointer_position := Vector2.ZERO
 var desktop_pointer := false
@@ -79,7 +81,7 @@ func clicked_at(screen_position: Vector2) -> ARHit:
 
 		if body != null:
 			_touch_object(hit.collider)
-			pick_up_object(body)
+			pick_up_object(body, screen_position)
 			return hit
 
 		# Keep support for touchable non-physics objects.
@@ -116,13 +118,22 @@ func _touch_object(object: Object) -> void:
 		object.touch()
 
 
-func pick_up_object(body: RigidBody3D) -> void:
+func pick_up_object(body: RigidBody3D, screen_position: Vector2) -> void:
 	if body == null or not is_instance_valid(body):
 		return
 
 	if is_instance_valid(held_object):
 		return
 
+	var ray := backend.ray_from_screen(screen_position)
+	if ray.is_empty():
+		return
+	var ray_origin: Vector3 = ray["origin"]
+	var ray_direction: Vector3 = ray["direction"].normalized()
+	var camera_basis: Basis = ray["basis"]
+	held_object_depth = maxf((body.global_position - ray_origin).dot(ray_direction), 0.1)
+	var point_on_ray := ray_origin + ray_direction * held_object_depth
+	held_object_offset = camera_basis.inverse() * (body.global_position - point_on_ray)
 	held_object = body
 
 	body.linear_velocity = Vector3.ZERO
@@ -134,20 +145,22 @@ func drag_held_object(screen_position: Vector2) -> void:
 	if not is_instance_valid(held_object) or backend == null:
 		return
 
-	var excluded: Array[RID] = [held_object.get_rid()]
-	var hit := backend.raycast_from_screen(screen_position, excluded)
-	if hit == null:
+	var ray := backend.ray_from_screen(screen_position)
+	if ray.is_empty():
 		return
 
-	# Move the frozen body to the surface under the active pointer.
-	var target_transform := hit.get_pose(0.05)
-	held_object.global_position = target_transform.origin
+	# Keep the original grab offset while moving freely along the pointer ray.
+	var ray_origin: Vector3 = ray["origin"]
+	var ray_direction: Vector3 = ray["direction"].normalized()
+	var camera_basis: Basis = ray["basis"]
+	held_object.global_position = ray_origin + ray_direction * held_object_depth + camera_basis * held_object_offset
 
 
 func drop_held_object() -> void:
 	if not is_instance_valid(held_object):
 		held_object = null
 		return
+		
 	held_object.untouch()
 	var body := held_object
 	body.freeze = false
@@ -155,3 +168,5 @@ func drop_held_object() -> void:
 	body.angular_velocity = Vector3.ZERO
 
 	held_object = null
+	held_object_depth = 0.0
+	held_object_offset = Vector3.ZERO

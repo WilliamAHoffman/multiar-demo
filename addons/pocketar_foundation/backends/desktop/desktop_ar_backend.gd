@@ -12,6 +12,7 @@ const SCAN_INTERVAL := 0.18
 const PAUSE_AFTER_SECONDS := 2.5
 const REMOVE_AFTER_SECONDS := 12.0
 const SURFACE_COLLISION_MASK := 1 << 0
+const INTERACTION_COLLISION_MASK := SURFACE_COLLISION_MASK | (1 << 1)
 
 var camera: Camera3D
 var player: CharacterBody3D
@@ -186,16 +187,24 @@ func set_plane_visualization_enabled(enabled: bool) -> void:
 	if planes_root != null:
 		planes_root.visible = enabled
 
-func raycast_from_screen(screen_position: Vector2, exclude: Array[RID] = []) -> ARHit:
+func ray_from_screen(screen_position: Vector2) -> Dictionary:
+	if camera == null or not is_instance_valid(camera):
+		return {}
+	return {
+		"origin": camera.project_ray_origin(screen_position),
+		"direction": camera.project_ray_normal(screen_position),
+		"basis": camera.global_basis,
+	}
+
+func raycast_from_screen(screen_position: Vector2) -> ARHit:
 	if not session_running or camera == null or not is_instance_valid(camera):
 		return null
 	var origin := camera.project_ray_origin(screen_position)
 	var direction := camera.project_ray_normal(screen_position)
 	var query := PhysicsRayQueryParameters3D.create(origin, origin + direction * RAY_LENGTH)
-	query.collision_mask = SURFACE_COLLISION_MASK
+	query.collision_mask = INTERACTION_COLLISION_MASK
 	if player != null and is_instance_valid(player):
-		exclude.append(player.get_rid())
-	query.exclude = exclude
+		query.exclude = [player.get_rid()]
 	var hit := get_world_3d().direct_space_state.intersect_ray(query)
 	if hit.is_empty():
 		return null

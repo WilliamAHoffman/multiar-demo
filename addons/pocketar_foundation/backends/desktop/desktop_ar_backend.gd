@@ -186,7 +186,7 @@ func set_plane_visualization_enabled(enabled: bool) -> void:
 	if planes_root != null:
 		planes_root.visible = enabled
 
-func raycast_from_screen(screen_position: Vector2) -> ARHit:
+func raycast_from_screen(screen_position: Vector2, exclude: Array[RID] = []) -> ARHit:
 	if not session_running or camera == null or not is_instance_valid(camera):
 		return null
 	var origin := camera.project_ray_origin(screen_position)
@@ -194,7 +194,8 @@ func raycast_from_screen(screen_position: Vector2) -> ARHit:
 	var query := PhysicsRayQueryParameters3D.create(origin, origin + direction * RAY_LENGTH)
 	query.collision_mask = SURFACE_COLLISION_MASK
 	if player != null and is_instance_valid(player):
-		query.exclude = [player.get_rid()]
+		exclude.append(player.get_rid())
+	query.exclude = exclude
 	var hit := get_world_3d().direct_space_state.intersect_ray(query)
 	if hit.is_empty():
 		return null

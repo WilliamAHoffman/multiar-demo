@@ -1,6 +1,6 @@
 extends Node3D
 ## Desktop AR room simulator with camera-driven, accumulated plane detection.
-## WASD: move, mouse: look, left click: place on a detected plane,
+## WASD: move, mouse: look, click to place; hold on a cube to drag,
 ## P: toggle plane visualization, R: clear placed objects, Esc: release mouse.
 
 @export var build_room : bool
@@ -138,7 +138,7 @@ func _build_ui() -> void:
 	hud.add_theme_font_size_override("font_size", 16)
 	column.add_child(hud)
 	help_label = Label.new()
-	help_label.text = "WASD: move   Mouse: look\nLeft click: place object   P: planes on/off\nR: clear objects   Esc: release mouse"
+	help_label.text = "WASD: move   Mouse: look\nClick to place; hold on a cube to drag   P: planes on/off\nR: clear objects   Esc: release mouse"
 	help_label.add_theme_font_size_override("font_size", 13)
 	column.add_child(help_label)
 	var note := Label.new()
@@ -184,9 +184,9 @@ func _physics_process(delta: float) -> void:
 
 func _place_object_at_screen_center() -> void:
 	var center := get_viewport().get_visible_rect().size * 0.5
-	var hit: ARHit = game_controller.clicked_at(center)
+	var hit: ARHit = game_controller.pointer_pressed(center, true)
 	if hit == null:
-		hud.text = "No surface hit. Aim at a room surface."
+		hud.text = "No surface hit. Aim at a room surface and hold left click."
 		return
 	var surface_name := "surface"
 	if hit.collider is Node:

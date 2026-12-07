@@ -13,3 +13,8 @@ var touched = false
 func touch() -> void:
 	mesh.material_override = grabbed_mat
 	touched = true
+
+
+func untouch() -> void:
+	mesh.material_override = ungrabbed_mat
+	touched = false

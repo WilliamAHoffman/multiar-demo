@@ -45,7 +45,7 @@ func _start() -> void:
 		_update_status()
 
 func _on_screen_pressed(point: Vector2, _ray: Dictionary) -> void:
-	game_controller.clicked_at(point)
+	game_controller.pointer_pressed(point)
 
 func _on_planes_toggled(enabled: bool) -> void:
 	if backend != null:
@@ -65,7 +65,7 @@ func _update_status() -> void:
 	var reason_label := reason_names[ar.tracking_reason] if ar.tracking_reason < reason_names.size() else "UNKNOWN"
 	var instruction := "Move the phone slowly to find a plane."
 	if ar.session_state == PocketAR.TRACKING:
-		instruction = "Tap a detected surface to place an object."
+		instruction = "Tap a surface to place a cube; press and hold a cube to drag it."
 	elif ar.session_state == PocketAR.PERMISSION_DENIED:
 		instruction = "Camera permission denied. Allow Camera in app settings."
 	elif ar.session_state == PocketAR.NEEDS_INSTALL:

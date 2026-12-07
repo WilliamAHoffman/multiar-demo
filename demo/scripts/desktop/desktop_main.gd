@@ -21,6 +21,7 @@ var placements: PlacementManager
 var ar_backend: ARBackend
 var hud: Label
 var help_label: Label
+var object_button: Button
 var planes_visible := true
 var mouse_captured := false
 @onready var game_controller: DemoGameController = $GameController
@@ -137,8 +138,12 @@ func _build_ui() -> void:
 	hud.text = "AR SIMULATOR  |  Scanning room..."
 	hud.add_theme_font_size_override("font_size", 16)
 	column.add_child(hud)
+	object_button = Button.new()
+	object_button.text = "Place: %s" % game_controller.get_selected_object_name()
+	object_button.pressed.connect(_on_object_button_pressed)
+	column.add_child(object_button)
 	help_label = Label.new()
-	help_label.text = "WASD: move   Mouse: look\nClick to place; hold on a cube to drag   P: planes on/off\nR: clear objects   Esc: release mouse"
+	help_label.text = "WASD: move   Mouse: look\nClick to place; hold an object to drag   O: swap object\nP: planes on/off   R: clear objects   Esc: release mouse"
 	help_label.add_theme_font_size_override("font_size", 13)
 	column.add_child(help_label)
 	var note := Label.new()
@@ -166,6 +171,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_P:
 				planes_visible = not planes_visible
 				ar_backend.set_plane_visualization_enabled(planes_visible)
+			KEY_O:
+				_on_object_button_pressed()
 			KEY_R:
 				placements.clear()
 
@@ -195,6 +202,10 @@ func _place_object_at_screen_center() -> void:
 		hud.text = "Placed object on detected surface: %s" % surface_name
 	else:
 		hud.text = "Surface hit; scanning it now: %s" % surface_name
+
+func _on_object_button_pressed() -> void:
+	game_controller.toggle_placeable_object()
+	object_button.text = "Place: %s" % game_controller.get_selected_object_name()
 
 func _on_plane_detected(_plane_data: PlaneData) -> void:
 	_update_plane_count()

@@ -3,6 +3,7 @@ class_name DemoGameController
 ## Shared gameplay actions used by both the mobile AR and desktop simulator demos.
 
 @export var object_to_place: PackedScene
+@export var alternate_object_to_place: PackedScene
 @export var object_normal_offset: float
 
 var backend: ARBackend
@@ -14,6 +15,7 @@ var held_object_offset := Vector3.ZERO
 var pointer_is_down := false
 var pointer_position := Vector2.ZERO
 var desktop_pointer := false
+var alternate_object_selected := false
 
 
 func _input(event: InputEvent) -> void:
@@ -39,6 +41,21 @@ func _process(_delta: float) -> void:
 func configure(ar_backend: ARBackend, placement_manager: PlacementManager) -> void:
 	backend = ar_backend
 	placements = placement_manager
+
+
+func toggle_placeable_object() -> String:
+	if object_to_place == null or alternate_object_to_place == null:
+		return get_selected_object_name()
+	alternate_object_selected = not alternate_object_selected
+	return get_selected_object_name()
+
+
+func get_selected_object_name() -> String:
+	var selected_scene := alternate_object_to_place if alternate_object_selected else object_to_place
+	if selected_scene == null:
+		return "Cube"
+	var object_name := selected_scene.resource_path.get_file().get_basename()
+	return object_name.replace("grapple_", "").capitalize()
 
 
 func pointer_pressed(screen_position: Vector2, is_desktop: bool = false) -> ARHit:
@@ -89,11 +106,12 @@ func clicked_at(screen_position: Vector2) -> ARHit:
 			_touch_object(hit.collider)
 			return hit
 
-	if object_to_place == null:
+	var selected_scene := alternate_object_to_place if alternate_object_selected else object_to_place
+	if selected_scene == null:
 		placements.place_cube(hit.get_pose(0.05))
 		return hit
 
-	var placed_object := object_to_place.instantiate() as Node3D
+	var placed_object := selected_scene.instantiate() as Node3D
 	if placed_object == null:
 		push_error("GameController.object_to_place must have a Node3D root.")
 		return hit
@@ -160,7 +178,7 @@ func drop_held_object() -> void:
 	if not is_instance_valid(held_object):
 		held_object = null
 		return
-		
+	
 	held_object.untouch()
 	var body := held_object
 	body.freeze = false

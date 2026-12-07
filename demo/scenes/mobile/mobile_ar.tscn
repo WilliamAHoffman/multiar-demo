@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ts51q8b5q6x8" path="res://demo/scripts/mobile/mobile_main.gd" id="1_s18pi"]
 [ext_resource type="Script" uid="uid://dtssk545vfwb6" path="res://demo/scripts/shared/game_controller.gd" id="2_game"]
 [ext_resource type="PackedScene" uid="uid://bykt0fsak5763" path="res://demo/objects/grapple_cube.tscn" id="3_ma5ta"]
+[ext_resource type="PackedScene" path="res://demo/objects/grapple_sphere.tscn" id="4_sphere"]
 
 [sub_resource type="Theme" id="Theme"]
 default_font_size = 22
@@ -20,6 +21,7 @@ script = ExtResource("1_s18pi")
 [node name="GameController" type="Node" parent="." unique_id=895385274]
 script = ExtResource("2_game")
 object_to_place = ExtResource("3_ma5ta")
+alternate_object_to_place = ExtResource("4_sphere")
 object_normal_offset = 0.1
 
 [node name="Panel" type="PanelContainer" parent="." unique_id=954458784]
@@ -56,6 +58,11 @@ custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 disabled = true
 text = "Reset AR"
+
+[node name="SwapObject" type="Button" parent="Panel/Controls" unique_id=1316297299]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Place: Cube"
 
 [node name="Planes" type="CheckButton" parent="Panel/Controls" unique_id=1264693992]
 custom_minimum_size = Vector2(0, 48)

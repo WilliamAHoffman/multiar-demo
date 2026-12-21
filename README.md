@@ -23,3 +23,5 @@ The Foundation add-on is runtime code and does not need an editor plug-in toggle
 - `backends/desktop/` — physics-based desktop simulation backend for testing the same contract.
 
 The demo's shared gameplay logic is in `demo/scripts/shared/game_controller.gd`; both platform controllers pass screen positions to it. Set the `object_to_place` property on the `GameController` node in each demo scene to use a custom `Node3D` scene. The desktop sample detects known room colliders. It does not analyze a camera image. PocketAR's license and notices are in `addons/pocketar/`; preserve them if bundling PocketAR. The Foundation code's license was not specified in the supplied project, so add one before redistributing it publicly.
+
+![Project screenshot](ARPoster.png)

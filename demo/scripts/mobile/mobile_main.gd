@@ -7,16 +7,19 @@ var placements: PlacementManager
 @onready var status: Label = $Panel/Controls/Status
 @onready var start_button: Button = $Panel/Controls/Buttons/Start
 @onready var reset_button: Button = $Panel/Controls/Buttons/Reset
+@onready var object_button: Button = $Panel/Controls/SwapObject
 @onready var planes_button: CheckButton = $Panel/Controls/Planes
 @onready var game_controller: DemoGameController = $GameController
 
 func _ready() -> void:
 	start_button.pressed.connect(_start)
 	reset_button.pressed.connect(_reset)
+	object_button.pressed.connect(_on_object_button_pressed)
 	planes_button.toggled.connect(_on_planes_toggled)
 	reset_button.disabled = true
 	planes_button.disabled = true
 	status.text = "Tap Start to initialize AR."
+	_update_object_button()
 
 func _start() -> void:
 	if backend == null:
@@ -45,7 +48,14 @@ func _start() -> void:
 		_update_status()
 
 func _on_screen_pressed(point: Vector2, _ray: Dictionary) -> void:
-	game_controller.clicked_at(point)
+	game_controller.pointer_pressed(point)
+
+func _on_object_button_pressed() -> void:
+	game_controller.toggle_placeable_object()
+	_update_object_button()
+
+func _update_object_button() -> void:
+	object_button.text = "Place: %s" % game_controller.get_selected_object_name()
 
 func _on_planes_toggled(enabled: bool) -> void:
 	if backend != null:
@@ -65,7 +75,7 @@ func _update_status() -> void:
 	var reason_label := reason_names[ar.tracking_reason] if ar.tracking_reason < reason_names.size() else "UNKNOWN"
 	var instruction := "Move the phone slowly to find a plane."
 	if ar.session_state == PocketAR.TRACKING:
-		instruction = "Tap a detected surface to place an object."
+		instruction = "Tap a surface to place a %s; press and hold an object to drag it." % game_controller.get_selected_object_name().to_lower()
 	elif ar.session_state == PocketAR.PERMISSION_DENIED:
 		instruction = "Camera permission denied. Allow Camera in app settings."
 	elif ar.session_state == PocketAR.NEEDS_INSTALL:

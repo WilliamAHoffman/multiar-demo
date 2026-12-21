@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://d2tkpwn1htr2t"]
+
+[ext_resource type="Script" uid="uid://bjms0rouabhf0" path="res://demo/objects/grapple_cube.gd" id="1_script"]
+[ext_resource type="Material" uid="uid://1rapoawqwpgp" path="res://demo/materials/grapple_green.tres" id="2_grabbed"]
+[ext_resource type="Material" uid="uid://bmgw86f71kbxb" path="res://demo/materials/grabbed_red.tres" id="3_ungrabbed"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_xta3b"]
+bounce = 0.77
+
+[sub_resource type="SphereMesh" id="SphereMesh"]
+radius = 0.05
+height = 0.1
+radial_segments = 16
+rings = 8
+
+[sub_resource type="SphereShape3D" id="SphereShape3D"]
+radius = 0.05
+
+[node name="GrappleSphere" type="RigidBody3D" unique_id=832560021]
+collision_layer = 2
+collision_mask = 3
+physics_material_override = SubResource("PhysicsMaterial_xta3b")
+script = ExtResource("1_script")
+ungrabbed_mat = ExtResource("3_ungrabbed")
+grabbed_mat = ExtResource("2_grabbed")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1204455047]
+material_override = ExtResource("3_ungrabbed")
+mesh = SubResource("SphereMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=996899285]
+shape = SubResource("SphereShape3D")

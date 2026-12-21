@@ -11,6 +11,8 @@ size = Vector3(0.1, 0.1, 0.1)
 size = Vector3(0.1, 0.1, 0.1)
 
 [node name="GrappleCube" type="RigidBody3D" unique_id=613174232]
+collision_layer = 2
+collision_mask = 3
 script = ExtResource("1_uovct")
 ungrabbed_mat = ExtResource("2_pxgh6")
 grabbed_mat = ExtResource("1_vkphs")

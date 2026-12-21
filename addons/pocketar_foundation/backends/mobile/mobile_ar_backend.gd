@@ -68,6 +68,15 @@ func get_detected_planes() -> Array[PlaneData]:
 		result.append(value)
 	return result
 
+func ray_from_screen(screen_position: Vector2) -> Dictionary:
+	if ar_view == null or ar_view.camera == null:
+		return {}
+	var ray := ar_view.screen_to_ray(screen_position)
+	if ray.is_empty():
+		return {}
+	ray["basis"] = ar_view.camera.global_basis
+	return ray
+
 func raycast_from_screen(screen_position: Vector2) -> ARHit:
 	if ar_view == null:
 		return null

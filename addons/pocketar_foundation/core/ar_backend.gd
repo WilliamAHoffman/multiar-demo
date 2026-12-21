@@ -17,6 +17,9 @@ func stop_session() -> void:
 func get_detected_planes() -> Array[PlaneData]:
 	return []
 
+func ray_from_screen(_screen_position: Vector2) -> Dictionary:
+	return {}
+
 func raycast_from_screen(_screen_position: Vector2) -> ARHit:
 	return null
 
